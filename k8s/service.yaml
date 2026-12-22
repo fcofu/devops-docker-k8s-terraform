@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mi-app
+spec:
+  selector:
+    app: mi-app
+  ports:
+    - port: 80
+      targetPort: 5000

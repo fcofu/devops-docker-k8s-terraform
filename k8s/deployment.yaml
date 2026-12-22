@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mi-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: mi-app
+  template:
+    metadata:
+      labels:
+        app: mi-app
+    spec:
+      containers:
+        - name: mi-app
+          image: mi-app:1.0
+          ports:
+            - containerPort: 5000
+          env:
+            - name: MENSAJE
+              value: "Hola desde Kubernetes"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5000
